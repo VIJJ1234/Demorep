@@ -1,0 +1,41 @@
+:root {
+  --color-bg-page: #F7F6F3;
+  --color-bg-surface: #FFFFFF;
+  --color-text-primary: #111111;
+  --color-text-muted: rgba(17, 17, 17, 0.64);
+  --color-border-subtle: rgba(17, 17, 17, 0.1);
+  --color-accent: #8B0000;
+  --color-accent-hover: #6E0000;
+  --color-accent-soft: rgba(139, 0, 0, 0.08);
+  --color-status-success: #657D4A;
+  --color-status-warning: #A97930;
+  --color-status-bg: rgba(17, 17, 17, 0.03);
+
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+}
