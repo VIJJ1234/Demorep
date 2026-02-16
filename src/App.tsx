@@ -1,5 +1,8 @@
 import { useState } from 'react'
+import { NavLink, Route, Routes } from 'react-router-dom'
 import './App.css'
+
+import { routes } from './routes'
 
 type Status = 'Not Started' | 'In Progress' | 'Shipped'
 
@@ -47,84 +50,81 @@ function App() {
       ? 'top-bar__status top-bar__status--shipped'
       : 'top-bar__status'
 
+  const [mobileNavOpen, setMobileNavOpen] = useState(false)
+
   return (
     <div className="app-shell">
       <header className="top-bar">
         <div className="top-bar__project-name">KodNest Premium Build System</div>
-        <div className="top-bar__progress">
-          Step {step} / {totalSteps}
+        <div className="top-bar__center">
+          <div className="top-bar__progress-row">
+            Step {step} / {totalSteps} · Job Notification Tracker
+          </div>
+          <nav className="top-nav" aria-label="Primary">
+            {['/dashboard', '/saved', '/digest', '/settings', '/proof'].map((path) => {
+              const route = routes.find((r) => r.path === path)!
+              return (
+                <NavLink
+                  key={path}
+                  to={path}
+                  className={({ isActive }) =>
+                    isActive ? 'top-nav__link top-nav__link--active' : 'top-nav__link'
+                  }
+                  end={path === '/dashboard'}
+                >
+                  {route.name}
+                </NavLink>
+              )
+            })}
+          </nav>
         </div>
         <div className={statusClass}>{status}</div>
+        <button
+          type="button"
+          className="top-nav__menu-toggle"
+          aria-label="Toggle navigation"
+          onClick={() => setMobileNavOpen((open) => !open)}
+        >
+          <span className="top-nav__menu-toggle-icon">☰</span>
+        </button>
       </header>
 
+      {mobileNavOpen && (
+        <nav className="top-nav__mobile" aria-label="Primary mobile">
+          <div className="top-nav__mobile-list">
+            {['/dashboard', '/saved', '/digest', '/settings', '/proof'].map((path) => {
+              const route = routes.find((r) => r.path === path)!
+              return (
+                <NavLink
+                  key={path}
+                  to={path}
+                  className={({ isActive }) =>
+                    isActive ? 'top-nav__link top-nav__link--active' : 'top-nav__link'
+                  }
+                  end={path === '/dashboard'}
+                  onClick={() => setMobileNavOpen(false)}
+                >
+                  {route.name}
+                </NavLink>
+              )
+            })}
+          </div>
+        </nav>
+      )}
+
       <section className="context-header">
-        <h1 className="context-header__title">Compose today&apos;s build session.</h1>
+        <h1 className="context-header__title">Job Notification Tracker</h1>
         <p className="context-header__subtitle">
-          Use this workspace to structure what gets built, why it matters, and how success will be
-          proven—without distraction or noise.
+          Each section below is a calm placeholder. The detailed experiences will be composed in the
+          next step.
         </p>
       </section>
 
-      <main className="layout">
-        <section className="workspace" aria-label="Primary workspace">
-          <article className="card">
-            <h2 className="card__title">Primary workspace shell</h2>
-            <div className="card__body">
-              <p>
-                This area hosts the main interaction for the product—forms, flows, and builders sit
-                here. Layout, spacing, and components are intentionally calm, with no gradients or
-                visual noise.
-              </p>
-              <div className="field-group">
-                <label className="field-label" htmlFor="workspace-notes">
-                  Workspace notes
-                </label>
-                <textarea
-                  id="workspace-notes"
-                  className="textarea"
-                  placeholder="Capture what this build needs to achieve. Keep it factual and concise."
-                />
-              </div>
-            </div>
-          </article>
-        </section>
-
-        <aside className="secondary-panel" aria-label="Secondary guidance panel">
-          <article className="card">
-            <h2 className="card__title">Step explanation</h2>
-            <div className="card__body">
-              <p>
-                Use this step to align on context before implementing anything. The prompt below is
-                designed to be copied into your build environment as-is.
-              </p>
-              <div className="field-group">
-                <span className="field-label">Prompt</span>
-                <div className="prompt-box">
-                  Define the scope, constraints, and proof of success for today&apos;s build. Keep
-                  language calm, specific, and testable.
-                </div>
-              </div>
-              <div className="button-row">
-                <button className="btn btn-primary" type="button">
-                  Copy
-                </button>
-                <button className="btn btn-secondary" type="button">
-                  Build in Lovable
-                </button>
-                <button className="btn btn-secondary" type="button">
-                  It Worked
-                </button>
-                <button className="btn btn-secondary" type="button">
-                  Error
-                </button>
-                <button className="btn btn-secondary" type="button">
-                  Add Screenshot
-                </button>
-              </div>
-            </div>
-          </article>
-        </aside>
-      </main>
+      <Routes>
+        {routes.map((route) => (
+          <Route key={route.path} path={route.path} element={route.element} />
+        ))}
+      </Routes>
 
       <footer className="proof-footer">
         <div className="proof-footer__checklist" aria-label="Proof of completion checklist">
